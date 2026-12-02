@@ -801,13 +801,14 @@ there may be as many as four log files per config:
 * ``<configname>.raw.log``: raw traffic between Sopel and the IRC server, if
   enabled (see :ref:`below <Raw Logs>`)
 
-Sopel uses the built-in :func:`logging.basicConfig` function to configure its
-logs with the following arguments:
+Sopel uses the built-in :func:`logging.config.dictConfig` function to configure
+its logs, and allow the configuration of several options for its loggers:
 
 * ``format``: set to :attr:`~CoreSection.logging_format`
 * ``datefmt``: set to :attr:`~CoreSection.logging_datefmt`
 * ``level``: set to :attr:`~CoreSection.logging_level` (see
   :ref:`available logging levels <levels>` in Python's documentation)
+* ``backupCount``: set to :attr:`~CoreSection.logging_backup_count`
 
 Example of configuration for logging::
 
@@ -816,6 +817,7 @@ Example of configuration for logging::
     logging_format = [%(asctime)s] %(levelname)s - %(message)s
     logging_datefmt = %Y-%m-%d %H:%M:%S
     logdir = /path/to/logs
+    logging_backup_count = 15
 
 .. _logging-basename:
 .. note::
@@ -833,6 +835,11 @@ Example of configuration for logging::
    The log filename has been renamed from ``stdio.log`` to
    ``<configname>.sopel.log`` to disambiguate its purpose and prevent
    conflicts when running more than one instance of Sopel.
+
+.. versionadded:: 8.1
+
+   Configuration options ``logging_backup_count`` has been added to extend
+   logging configuration.
 
 Log to a Channel
 ----------------
@@ -890,6 +897,16 @@ In that case, IRC messages received and sent are stored into a file named
    The log filename has been renamed from ``raw.log`` to
    ``<configname>.raw.log`` to prevent conflicts when running more than one
    instance of Sopel.
+
+Rotating logs
+-------------
+
+Sopel uses a :class:`~logging.handlers.TimedRotatingFileHandler` log handler
+for its log files, which will create a new log file everyday after midnight.
+
+All log files will be kept forever by default, and this behavior can be
+controlled by the :attr:`~CoreSection.logging_backup_count` option: it tells
+the log handlers to keep at most ``N`` files.
 
 
 Other
