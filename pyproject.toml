@@ -163,6 +163,7 @@ use_parentheses = true
 plugins = ["sqlalchemy.ext.mypy.plugin"]
 check_untyped_defs = true
 disallow_incomplete_defs = true
+disallow_untyped_decorators = true
 show_error_codes = true
 
 [tool.pytest.ini_options]
