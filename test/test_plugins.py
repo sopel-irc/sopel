@@ -59,17 +59,22 @@ def test_plugin_load_pymod(tmpdir):
     mod_file.write(MOCK_MODULE_CONTENT)
 
     plugin = plugins.handlers.PyFilePlugin(mod_file.strpath)
-    plugin.load()
 
-    test_mod = plugin._module
+    try:
+        plugin.load()
 
-    assert hasattr(test_mod, 'first_command')
-    assert hasattr(test_mod, 'second_command')
-    assert hasattr(test_mod, 'interval5s')
-    assert hasattr(test_mod, 'interval10s')
-    assert hasattr(test_mod, 'example_url')
-    assert hasattr(test_mod, 'shutdown')
-    assert hasattr(test_mod, 'ignored')
+        test_mod = plugin._module
+
+        assert hasattr(test_mod, 'first_command')
+        assert hasattr(test_mod, 'second_command')
+        assert hasattr(test_mod, 'interval5s')
+        assert hasattr(test_mod, 'interval10s')
+        assert hasattr(test_mod, 'example_url')
+        assert hasattr(test_mod, 'shutdown')
+        assert hasattr(test_mod, 'ignored')
+    finally:
+        if plugin.name in sys.modules:
+            del sys.modules[plugin.name]
 
 
 def test_plugin_load_pymod_bad_file_pyc(tmpdir):
@@ -97,17 +102,22 @@ def test_plugin_load_pypackage(tmpdir):
     mod_file.write(MOCK_MODULE_CONTENT)
 
     plugin = plugins.handlers.PyFilePlugin(package_dir.strpath)
-    plugin.load()
 
-    test_mod = plugin._module
+    try:
+        plugin.load()
 
-    assert hasattr(test_mod, 'first_command')
-    assert hasattr(test_mod, 'second_command')
-    assert hasattr(test_mod, 'interval5s')
-    assert hasattr(test_mod, 'interval10s')
-    assert hasattr(test_mod, 'example_url')
-    assert hasattr(test_mod, 'shutdown')
-    assert hasattr(test_mod, 'ignored')
+        test_mod = plugin._module
+
+        assert hasattr(test_mod, 'first_command')
+        assert hasattr(test_mod, 'second_command')
+        assert hasattr(test_mod, 'interval5s')
+        assert hasattr(test_mod, 'interval10s')
+        assert hasattr(test_mod, 'example_url')
+        assert hasattr(test_mod, 'shutdown')
+        assert hasattr(test_mod, 'ignored')
+    finally:
+        if plugin.name in sys.modules:
+            del sys.modules[plugin.name]
 
 
 def test_plugin_load_pypackage_bad_dir_empty(tmpdir):
@@ -143,6 +153,8 @@ def test_plugin_load_entry_point(tmpdir):
         plugin.load()
     finally:
         sys.path.remove(root.strpath)
+        if 'file_mod' in sys.modules:
+            del sys.modules['file_mod']
 
     assert plugin.name == 'test_plugin'
 
