@@ -75,7 +75,7 @@ lint = [
     "flake8-type-checking",
     # type check
     # often breaks CI on master, so pin and update deliberately, on our own terms
-    "mypy>=2.3.1,<2.4",
+    "mypy>=1.15.0,<1.16",
     {include-group = "pytest"},  # for types
     # for `pkg_resources`; first version in which it's typed
     # we don't use `pkg_resources` directly, but mypy still cares
