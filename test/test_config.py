@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import pathlib
 
 import pytest
 
@@ -12,6 +13,8 @@ FAKE_CONFIG = """
 [core]
 owner=dgw
 homedir={homedir}
+logdir={logdir}
+pid_dir={pid_dir}
 """
 
 
@@ -69,33 +72,82 @@ class SpamSection(types.StaticSection):
 
 
 @pytest.fixture
-def tmphomedir(tmpdir):
-    sopel_homedir = tmpdir.join('.sopel')
+def tmphomedir(tmp_path: pathlib.Path) -> pathlib.Path:
+    sopel_homedir = tmp_path / '.sopel'
     sopel_homedir.mkdir()
-    sopel_homedir.join('test.tmp').write('')
-    sopel_homedir.join('test.d').mkdir()
+    (sopel_homedir / 'test.tmp').write_text('')
+    (sopel_homedir / 'test.d').mkdir()
     return sopel_homedir
 
 
 @pytest.fixture
-def fakeconfig(tmphomedir):
-    conf_file = tmphomedir.join('conf.cfg')
-    conf_file.write(FAKE_CONFIG.format(homedir=tmphomedir.strpath))
+def fakeconfig(tmphomedir: pathlib.Path) -> config.Config:
+    conf_file = tmphomedir / 'conf.cfg'
+    conf_file.write_text(FAKE_CONFIG.format(
+        homedir=str(tmphomedir),
+        logdir=str(tmphomedir / 'logs'),
+        pid_dir=str(tmphomedir),
+    ))
 
-    test_settings = config.Config(conf_file.strpath)
+    test_settings = config.Config(str(conf_file))
     test_settings.define_section('fake', FakeConfigSection)
     return test_settings
 
 
 @pytest.fixture
-def multi_fakeconfig(tmphomedir):
-    conf_file = tmphomedir.join('conf.cfg')
-    conf_file.write(MULTILINE_CONFIG.format(homedir=tmphomedir.strpath))
+def multi_fakeconfig(tmphomedir: pathlib.Path) -> config.Config:
+    conf_file = tmphomedir / ('conf.cfg')
+    conf_file.write_text(MULTILINE_CONFIG.format(
+        homedir=str(tmphomedir),
+        logdir=str(tmphomedir / 'logs'),
+        pid_dir=str(tmphomedir),
+    ))
 
-    test_settings = config.Config(conf_file.strpath)
+    test_settings = config.Config(str(conf_file))
     test_settings.define_section('fake', FakeConfigSection)
     test_settings.define_section('spam', SpamSection)
     return test_settings
+
+
+def test_homedir(tmphomedir: pathlib.Path) -> None:
+    conf_file = tmphomedir / 'conf.cfg'
+    conf_file.write_text("[core]\nowner = dgw\n")
+
+    settings = config.Config(conf_file)
+    assert os.path.isabs(settings.homedir)
+    assert settings.homedir == str(conf_file.parent)
+    assert settings.core.logdir == str(conf_file.parent / 'logs')
+    assert os.path.abspath(settings.core.pid_dir) == str(conf_file.parent)
+
+
+def test_homedir_expanduser(tmphomedir: pathlib.Path) -> None:
+    conf_file = tmphomedir / 'conf.cfg'
+    conf_file.write_text(FAKE_CONFIG.format(
+        homedir='~/.sopel',
+        # prevent the creation of ~/.sopel
+        logdir=str(tmphomedir / 'logs'),
+        pid_dir=str(tmphomedir),
+    ))
+
+    settings = config.Config(conf_file)
+    assert os.path.isabs(settings.homedir)
+    assert settings.homedir != str(conf_file.parent)
+    assert settings.homedir == os.path.expanduser('~/.sopel')
+
+
+def test_homedir_abspath(tmphomedir: pathlib.Path) -> None:
+    conf_file = tmphomedir / 'conf.cfg'
+    conf_file.write_text(FAKE_CONFIG.format(
+        homedir='.sopel',
+        # prevent the creation of ./.sopel
+        logdir=str(tmphomedir / 'logs'),
+        pid_dir=str(tmphomedir),
+    ))
+
+    settings = config.Config(conf_file)
+    assert os.path.isabs(settings.homedir)
+    assert settings.homedir != str(conf_file.parent)
+    assert settings.homedir == str(pathlib.Path('.sopel').absolute())
 
 
 def test_validated_string_when_none(fakeconfig):
