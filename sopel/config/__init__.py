@@ -145,14 +145,19 @@ class Config:
         If the :attr:`core.homedir <.core_section.CoreSection.homedir>` setting
         is available, that value is used. Otherwise, the default ``homedir`` is
         the directory portion of the :class:`Config`'s :attr:`filename`.
+
+        .. versionchanged:: 8.1
+
+            Use :func:`os.path.expanduser` on configured home directory to
+            expand user relative path.
         """
         configured = None
         if self.parser.has_option('core', 'homedir'):
             configured = self.parser.get('core', 'homedir')
         if configured:
-            return configured
+            return os.path.abspath(os.path.expanduser(configured))
         else:
-            return os.path.dirname(self.filename)
+            return os.path.abspath(os.path.dirname(self.filename))
 
     def get_defined_sections(self):
         """Retrieve all defined static sections of this configuration.
