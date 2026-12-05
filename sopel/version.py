@@ -33,18 +33,12 @@ def parse_version(version: str) -> VersionInfo:
     level = version_groups[3]
     serial = int(version_groups[4] or 0)
 
-    if level == 'dev':
-        level = 'dev'
-    elif level == 'a':
-        level = 'alpha'
-    elif level == 'b':
-        level = 'beta'
-    elif level == 'rc':
-        level = 'candidate'
-    elif not level and version_groups[4] is None:
-        level = 'final'
-    else:
-        level = 'alpha'
+    level = {
+        'dev': 'dev',
+        'a': 'alpha',
+        'b': 'beta',
+        'rc': 'candidate',
+    }.get(level, 'final')
 
     return VersionInfo(major, minor, micro, level, serial)
 
@@ -98,8 +92,8 @@ def _resolve_git_dirs(path: str) -> tuple[str, str]:
     return gitdir, head
 
 
-def sopel_git_commit() -> str | None:
+def sopel_git_commit(git_dir: str = GIT_DIR) -> str | None:
     """Determine the git commit hash of this Sopel, if applicable
     """
-    gitdir, head = _resolve_git_dirs(GIT_DIR)
+    gitdir, head = _resolve_git_dirs(git_dir)
     return _read_commit(gitdir, head)
