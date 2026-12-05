@@ -32,6 +32,9 @@ owner = {owner}
 admin = {admin}
 # avoid wasting cycles in time.sleep() during `repeat`ed tests
 flood_max_wait = 0
+# disable loop prevention so `repeat`ed tests never get '...' or empty output
+# for a string of identical results (e.g. `.rand 2` repeated 10x)
+antiloop_threshold = 0
 """
 
 
