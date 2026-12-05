@@ -114,12 +114,13 @@ Housekeeping changes
 
 * Start testing on Python 3.13, and fix deprecation warnings [[#2628][]]
 * Start testing on Python 3.14 & 3.15 [[#2715][], [#2755][]]
+* Start checking for untyped decorators [[#2764][]]
 * Replace `bot.search_url_callbacks()` method usage in core [[#2635][]]
 * Switch from `bot.config` to `bot.settings` in core code and docs [[#2700][]]
 * Satisfy type checker in `EntryPointPlugin` version handler [[#2670][]]
 * Switch to improved tooling for import checks [[#2681][], [#2692][]]
-* Streamlining tool configs and moving everything into `pyproject.toml`
-  [[#2682][], [#2683][], [#2694][], [#2695][]]
+* Streamline tool configs and move everything into `pyproject.toml` [[#2682][],
+  [#2683][], [#2694][], [#2695][]]
 * Improved test tools documentation and type hinting [[#2716][], [#2726][]]
 * Removed unused linting tools [[#2727][]]
 
@@ -179,6 +180,7 @@ Housekeeping changes
 [#2742]: https://github.com/sopel-irc/sopel/pull/2742
 [#2753]: https://github.com/sopel-irc/sopel/pull/2753
 [#2755]: https://github.com/sopel-irc/sopel/pull/2755
+[#2764]: https://github.com/sopel-irc/sopel/pull/2764
 
 
 Changes between 8.0.3 and 8.0.4
