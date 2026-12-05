@@ -76,6 +76,7 @@ def setup_logging(settings):
     base_level = settings.core.logging_level or 'WARNING'
     base_format = settings.core.logging_format
     base_datefmt = settings.core.logging_datefmt
+    log_backup_count = settings.core.logging_backup_count or 0
 
     logging_config = {
         'version': 1,
@@ -127,6 +128,7 @@ def setup_logging(settings):
                 'filename': os.path.join(
                     log_directory, settings.basename + '.sopel.log'),
                 'when': 'midnight',
+                'backupCount': log_backup_count,
                 'formatter': 'sopel',
             },
             # caught error log file
@@ -136,6 +138,7 @@ def setup_logging(settings):
                 'filename': os.path.join(
                     log_directory, settings.basename + '.error.log'),
                 'when': 'midnight',
+                'backupCount': log_backup_count,
                 'formatter': 'sopel',
             },
             # uncaught error file
@@ -145,6 +148,7 @@ def setup_logging(settings):
                 'filename': os.path.join(
                     log_directory, settings.basename + '.exceptions.log'),
                 'when': 'midnight',
+                'backupCount': log_backup_count,
                 'formatter': 'sopel',
             },
             # raw IRC log file
@@ -154,6 +158,7 @@ def setup_logging(settings):
                 'filename': os.path.join(
                     log_directory, settings.basename + '.raw.log'),
                 'when': 'midnight',
+                'backupCount': log_backup_count,
                 'formatter': 'raw',
             },
         },
