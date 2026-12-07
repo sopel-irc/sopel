@@ -16,7 +16,7 @@ import signal
 import sys
 import time
 
-from sopel import __version__, bot, config, logger
+from sopel import bot, config, logger, version
 
 from . import utils
 
@@ -203,10 +203,20 @@ def check_not_root():
 
 def print_version():
     """Print Python version and Sopel version on stdout."""
-    py_ver = '%s.%s.%s' % (sys.version_info.major,
-                           sys.version_info.minor,
-                           sys.version_info.micro)
-    print('Sopel %s (running on Python %s)' % (__version__, py_ver))
+    parts = [
+        'Sopel %s' % version.SOPEL_VERSION,
+        '(running on Python %s)' % platform.python_version(),
+    ]
+    try:
+        sha = version.sopel_git_commit()
+    except OSError:
+        LOGGER.warning("Failed to retrieve git commit hash", exc_info=True)
+        sha = None
+
+    if sha:
+        parts.append('Commit: %s' % sha)
+
+    print(' '.join(parts))
     print('https://sopel.chat/')
 
 

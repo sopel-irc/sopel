@@ -14,13 +14,8 @@ import json
 
 import requests
 
-from sopel import (
-    __version__ as current_version,
-    _version_info,
-    plugin,
-    tools,
-    version_info,
-)
+from sopel import plugin, tools
+from sopel.version import parse_version, SOPEL_VERSION, VERSION_INFO
 
 
 wait_time = 24 * 60 * 60  # check once per day
@@ -53,7 +48,7 @@ def _check_failed(bot):
 
 @plugin.interval(wait_time)
 def check_version(bot):
-    version = version_info
+    version = VERSION_INFO
     r = None
     success = False
 
@@ -100,8 +95,8 @@ def check_version(bot):
         if notes:
             notes = ' Full release notes at ' + notes
         message = unstable_message
-    latest_version = _version_info(latest)
+    latest_version = parse_version(latest)
 
     if version < latest_version:
-        msg = message.format(latest, current_version, notes)
+        msg = message.format(latest, SOPEL_VERSION, notes)
         bot.say('[update] ' + msg, bot.settings.core.owner)
