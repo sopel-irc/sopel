@@ -71,6 +71,8 @@ Core changes
 * Added unit testing of raw logs [[#2723][]]
 * Enforce `\r\n` message delimiter in `MockIRCServer` [[#2730][]]
 * Added unit testing of `Trigger.admin` hostname matching [[#2735][]]
+* Disable anti-loop protection during auto-generated plugin command tests
+  (`@plugin.example` decorator) [[#2769][]]
 
 API changes
 -----------
@@ -181,6 +183,7 @@ Housekeeping changes
 [#2753]: https://github.com/sopel-irc/sopel/pull/2753
 [#2755]: https://github.com/sopel-irc/sopel/pull/2755
 [#2764]: https://github.com/sopel-irc/sopel/pull/2764
+[#2769]: https://github.com/sopel-irc/sopel/pull/2769
 
 
 Changes between 8.0.3 and 8.0.4
