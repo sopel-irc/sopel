@@ -986,6 +986,28 @@ class CoreSection(StaticSection):
 
     """
 
+    logging_backup_count = ValidatedAttribute(
+        'logging_backup_count', int, default=0)
+    """The number of log files to keep as backup.
+
+    :default: 0
+
+    This option controls the number of log files to keep before automatically
+    deleting them.
+
+    Every day Sopel creates new log files for logs, errors, and exceptions. By
+    default (when the backup count is 0), Sopel won't delete any older log
+    files.
+
+    For example, to keep only the latest 15 log files:
+
+    .. code-block:: ini
+
+        logging_backup_count = 15
+
+    .. versionadded:: 8.1
+    """
+
     modes = ValidatedAttribute('modes')
     """User modes to be set on connection.
 
