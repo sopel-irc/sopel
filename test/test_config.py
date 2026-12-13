@@ -109,7 +109,7 @@ def multi_fakeconfig(tmphomedir: pathlib.Path) -> config.Config:
     return test_settings
 
 
-def test_homedir(tmphomedir: pathlib.Path) -> None:
+def test_homedir_default_value(tmphomedir: pathlib.Path) -> None:
     conf_file = tmphomedir / 'conf.cfg'
     conf_file.write_text("[core]\nowner = dgw\n")
 
@@ -135,7 +135,23 @@ def test_homedir_expanduser(tmphomedir: pathlib.Path) -> None:
     assert settings.homedir == os.path.expanduser('~/.sopel')
 
 
-def test_homedir_abspath(tmphomedir: pathlib.Path) -> None:
+def test_homedir_absolute_path(tmphomedir: pathlib.Path) -> None:
+    absolute_homedir = (tmphomedir / 'test.d').absolute()
+    conf_file = tmphomedir / 'conf.cfg'
+    conf_file.write_text(FAKE_CONFIG.format(
+        homedir=absolute_homedir,
+        # prevent the creation of ~/.sopel
+        logdir=str(tmphomedir / 'logs'),
+        pid_dir=str(tmphomedir),
+    ))
+
+    settings = config.Config(conf_file)
+    assert os.path.isabs(settings.homedir)
+    assert settings.homedir == str(absolute_homedir)
+    assert settings.homedir != str(conf_file.parent)
+
+
+def test_homedir_relative_path(tmphomedir: pathlib.Path) -> None:
     conf_file = tmphomedir / 'conf.cfg'
     conf_file.write_text(FAKE_CONFIG.format(
         homedir='.sopel',
