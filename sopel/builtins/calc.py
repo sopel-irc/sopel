@@ -8,7 +8,7 @@ https://sopel.chat
 from __future__ import annotations
 
 from sopel import plugin
-from sopel.tools.calculation import eval_equation
+from sopel.tools.calculation import eval_equation, ExpressionError
 
 
 @plugin.command('c', 'calc')
@@ -43,7 +43,7 @@ def c(bot, trigger):
     eqn = trigger.group(2).replace(',', '.')
     try:
         result = "{:.10g}".format(eval_equation(eqn))
-    except eval_equation.Error as err:
+    except ExpressionError as err:
         bot.reply("Can't process expression: {}".format(str(err)))
         return
     except ZeroDivisionError:
