@@ -240,10 +240,16 @@ class Scheduler(threading.Thread):
             # make sure the job knows it's running, even though the thread
             # isn't started yet.
             job.is_running.set()
-            t = threading.Thread(
-                target=self._call, args=(job,)
-            )
-            t.start()
+            try:
+                t = threading.Thread(
+                    target=self._call, args=(job,)
+                )
+                t.start()
+            except Exception:
+                # ensure the job is not set as running in case of exception
+                # e.g. KeyboardInterrupt
+                job.is_running.clear()
+                raise
         else:
             self._call(job)
 
@@ -363,19 +369,12 @@ class Job:
         self.is_running = threading.Event()
         """Running flag: it tells if the job is running or not.
 
-        This flag is set and cleared automatically by the :meth:`execute`
-        method. It is also set and cleared when the job is used with the
-        ``with`` statement::
+        This flag is set and cleared automatically when the job is used with
+        the ``with`` statement::
 
             with job:
                 # you do something before executing the job
                 # this ensures that the job is marked as "running"
-
-        .. note::
-
-            When set manually or with the ``with`` statement, the
-            :meth:`execute` method won't clear this attribute itself.
-
         """
 
     def __enter__(self):
