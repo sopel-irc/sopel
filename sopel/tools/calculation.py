@@ -48,6 +48,10 @@ class ExpressionEvaluator:
     as key is found, it will be evaluated using the given ``function``.
     """
 
+    # Alias for a deprecated class attribute.
+    # @deprecated can't be used here because it would require a @classmethod
+    # with @property, which is deprecated in Python 3.11 and removed since
+    # Python 3.13.
     Error = ExpressionError
     """Alias for :class:`ExpressionError`.
 
