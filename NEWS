@@ -35,6 +35,7 @@ Plugin changes
     on PyPI [[#2706][]]
 * version:
   * Support reading Git commit from a worktree [[#2586][]]
+  * Use shared version-parsing logic [[#2767][]]
 * wikipedia:
   * Plugin removed in favor of separately-maintained external package; see
     [sopel-wikimedia][] on PyPI [[#2705][]]
@@ -73,6 +74,7 @@ Core changes
 * Added unit testing of `Trigger.admin` hostname matching [[#2735][]]
 * Disable anti-loop protection during auto-generated plugin command tests
   (`@plugin.example` decorator) [[#2769][]]
+* Use shared version-parsing logic in CLI [[#2767][]]
 
 API changes
 -----------
@@ -101,6 +103,8 @@ API changes
 * Deprecated `Sopel.add_plugin()` and `Sopel.remove_plugin()` methods [[#2636][]]
 * Changed `tools.web.search_urls()` to be stricter about ensuring there's a word
   boundary before what looks like a URL [[#2697][]]
+* Added `sopel.versioning` submodule; contains common version-related logic
+  [[#2767][]]
 * Added `stack_output` optional parameter to `lifecycle.deprecated` [[#2712][]]
 * Derive a "version" from the file modification time for single-file plugins
   without a version number specified [[#2707][]]
@@ -183,6 +187,7 @@ Housekeeping changes
 [#2753]: https://github.com/sopel-irc/sopel/pull/2753
 [#2755]: https://github.com/sopel-irc/sopel/pull/2755
 [#2764]: https://github.com/sopel-irc/sopel/pull/2764
+[#2767]: https://github.com/sopel-irc/sopel/pull/2767
 [#2769]: https://github.com/sopel-irc/sopel/pull/2769
 
 
