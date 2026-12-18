@@ -24,3 +24,11 @@ class PluginSettingsError(PluginError):
     for example in its ``setup`` function, in any of its rules or commands,
     and in the loader function for the :func:`sopel.plugin.url_lazy` decorator.
     """
+
+
+class PluginLoadingError(PluginError):
+    """Exception raised when a plugin cannot be loaded.
+
+    This can be used in any place where loading a plugin fails, before trying
+    to register it.
+    """

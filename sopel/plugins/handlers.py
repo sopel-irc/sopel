@@ -475,7 +475,8 @@ class PyFilePlugin(PyModulePlugin):
     def __init__(self, filename: str):
         good_file = (
             os.path.isfile(filename) and
-            filename.endswith('.py') and not filename.startswith('_')
+            filename.endswith('.py') and
+            os.path.basename(filename) != '__init__.py'
         )
         good_dir = (
             os.path.isdir(filename) and
@@ -511,9 +512,20 @@ class PyFilePlugin(PyModulePlugin):
     def _load(self) -> ModuleType:
         module = importlib.util.module_from_spec(self.module_spec)
         if not self.module_spec.loader:
-            raise exceptions.PluginError('Could not determine loader for plugin: %s' % self.filename)
+            raise exceptions.PluginLoadingError(
+                'Could not determine loader for plugin: %s' % self.filename
+            )
+
         sys.modules[self.name] = module
-        self.module_spec.loader.exec_module(module)
+
+        try:
+            self.module_spec.loader.exec_module(module)
+        except Exception:
+            del sys.modules[self.name]
+            raise exceptions.PluginLoadingError(
+                'Could not load plugin: %s' % self.filename
+            )
+
         return module
 
     def get_meta_description(self) -> PluginMetaDescription:
