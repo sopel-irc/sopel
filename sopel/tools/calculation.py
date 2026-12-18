@@ -21,6 +21,22 @@ if TYPE_CHECKING:
 __all__ = ['eval_equation']
 
 
+class ExpressionError(Exception):
+    """Base exception class for expression evaluation errors."""
+
+
+class UnsupportedOperation(ExpressionError):
+    """Operation is not supported by the evaluator."""
+
+
+class UnsupportedType(ExpressionError):
+    """Type of value is not supported by the evaluator."""
+
+
+class ExpressionTimeout(ExpressionError):
+    """Time for evaluating expression ran out."""
+
+
 class ExpressionEvaluator:
     """A generic class for evaluating limited forms of Python expressions.
 
@@ -32,8 +48,18 @@ class ExpressionEvaluator:
     as key is found, it will be evaluated using the given ``function``.
     """
 
-    class Error(Exception):
-        """Internal exception type for :class:`ExpressionEvaluator`\\s."""
+    # Alias for a deprecated class attribute.
+    # @deprecated can't be used here because it would require a @classmethod
+    # with @property, which is deprecated in Python 3.11 and removed since
+    # Python 3.13.
+    Error = ExpressionError
+    """Alias for :class:`ExpressionError`.
+
+    .. deprecated:: 8.1
+
+        This alias is deprecated and replaced by direct usage of
+        :class:`ExpressionError`. It will be removed in Sopel 9.0.
+    """
 
     def __init__(
         self,
@@ -54,7 +80,7 @@ class ExpressionEvaluator:
         :param timeout: timeout for processing the expression, in seconds
         :raise SyntaxError: if the given ``expression_str`` is not a valid
                             Python statement
-        :raise ExpressionEvaluator.Error: if the instance of
+        :raise ExpressionError: if the instance of
             :class:`ExpressionEvaluator` does not have a handler for the
             :class:`ast.Node <ast.AST>`
         """
@@ -67,7 +93,7 @@ class ExpressionEvaluator:
         :param node: the AST node to evaluate
         :param timeout: how long the expression is allowed to process before
                         timing out and failing, in seconds
-        :raise ExpressionEvaluator.Error: if it can't handle the ``node``
+        :raise ExpressionError: if it can't handle the ``node``
 
         Uses :attr:`self.binary_ops` and :attr:`self.unary_ops` for the
         implementation.
@@ -77,7 +103,7 @@ class ExpressionEvaluator:
         """
         if isinstance(node, ast.Constant):
             if not isinstance(node.value, (int, float)):
-                raise ExpressionEvaluator.Error(
+                raise UnsupportedType(
                     "'{}' values are not supported".format(
                         type(node.value).__name__,
                     )
@@ -87,7 +113,7 @@ class ExpressionEvaluator:
 
         elif isinstance(node, ast.BinOp):
             if type(node.op) not in self.binary_ops:
-                raise ExpressionEvaluator.Error(
+                raise UnsupportedOperation(
                     "Unsupported binary operator '{}'".format(
                         type(node.op).__name__,
                     )
@@ -96,13 +122,13 @@ class ExpressionEvaluator:
             left = self._eval_node(node.left, timeout)
             right = self._eval_node(node.right, timeout)
             if time.time() > timeout:
-                raise ExpressionEvaluator.Error(
+                raise ExpressionTimeout(
                     "Time for evaluating expression ran out.")
             return self.binary_ops[type(node.op)](left, right)
 
         elif isinstance(node, ast.UnaryOp):
             if type(node.op) not in self.unary_ops:
-                raise ExpressionEvaluator.Error(
+                raise UnsupportedOperation(
                     "Unsupported unary operator '{}'".format(
                         type(node.op).__name__,
                     )
@@ -110,11 +136,11 @@ class ExpressionEvaluator:
 
             operand = self._eval_node(node.operand, timeout)
             if time.time() > timeout:
-                raise ExpressionEvaluator.Error(
+                raise ExpressionTimeout(
                     "Time for evaluating expression ran out.")
             return self.unary_ops[type(node.op)](operand)
 
-        raise ExpressionEvaluator.Error(
+        raise UnsupportedOperation(
             "Node type '{}' is not supported.".format(
                 type(node).__name__,
             )
