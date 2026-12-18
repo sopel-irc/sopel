@@ -53,25 +53,26 @@ Core changes
 * Support `python -m` invocations of Sopel command-line interfaces [[#2698][]]
   * Applies to `sopel`, `sopel-config` (as `sopel.config`), and `sopel.plugins`
     (as `sopel.plugins`)
-* Added back `hostmask` block type [[#2687][]]
+* Add back `hostmask` block type [[#2687][]]
   * Now `host` blocks operate on the hostname only, and `hostmask` blocks match
     the full hostmask (`nick!user@host.name`), as expected.
-* Added `edit` subcommand to `sopel-config` [[#2595][]]
+* Add `edit` subcommand to `sopel-config` [[#2595][]]
   * Opens the given config file in the user's `$EDITOR`
 * Warn if config specifies a nonexistent `core.extra` directory [[#2731][]]
-* Added `setname` support [[#2578][]]
-* Added `invite-notify` support [[#2637][]]
+* Add `setname` support [[#2578][]]
+* Add `invite-notify` support [[#2637][]]
 * Correct handling of `*` channel placeholder in WHOX replies [[#2676][]]
 * Correct handling of empty CHANTYPES feature token [[#2701][]]
 * Correct default CHANTYPES when feature token is not advertised [[#2701][]]
 * Preserve STATUSMSG in "Unexpected error" handler [[#2753][]]
 * Restore debug logging of rate-limit checks and restrictions [[#2713][]]
-* Refactored plugin callables to a class-based system [[#2669][]]
-* Moved capability-handling types into `sopel.plugins.callables` [[#2669[]]]
-* Deprecated internal submodule `sopel.loader` [[#2669][]]
-* Added unit testing of raw logs [[#2723][]]
+* Refactor plugin callables to a class-based system [[#2669][]]
+* Move capability-handling types into `sopel.plugins.callables` [[#2669[]]]
+* Deprecate internal submodule `sopel.loader` [[#2669][]]
+* Move internal submodule `sopel.tools.jobs` to `sopel.plugins.jobs` [[#2725][]]
+* Add unit testing of raw logs [[#2723][]]
 * Enforce `\r\n` message delimiter in `MockIRCServer` [[#2730][]]
-* Added unit testing of `Trigger.admin` hostname matching [[#2735][]]
+* Add unit testing of `Trigger.admin` hostname matching [[#2735][]]
 * Disable anti-loop protection during auto-generated plugin command tests
   (`@plugin.example` decorator) [[#2769][]]
 * Use shared version-parsing logic in CLI [[#2767][]]
@@ -175,6 +176,7 @@ Housekeeping changes
 [#2716]: https://github.com/sopel-irc/sopel/pull/2716
 [#2720]: https://github.com/sopel-irc/sopel/pull/2720
 [#2723]: https://github.com/sopel-irc/sopel/pull/2723
+[#2725]: https://github.com/sopel-irc/sopel/pull/2725
 [#2726]: https://github.com/sopel-irc/sopel/pull/2726
 [#2727]: https://github.com/sopel-irc/sopel/pull/2727
 [#2729]: https://github.com/sopel-irc/sopel/pull/2729
