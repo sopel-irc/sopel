@@ -37,6 +37,7 @@ extensions = [
     'sphinx.ext.intersphinx',
     'sphinxcontrib.autoprogram',
     'sphinx_rfcsection',
+    'sopel.sphinx',
 ]
 extlinks = {
     'issue': ('https://github.com/sopel-irc/sopel/issues/%s', '#%s'),
@@ -134,6 +135,11 @@ autodoc_type_aliases = {
     'PrivilegeDetails': 'sopel.irc.modes.PrivilegeDetails',
 }
 autodoc_preserve_defaults = True
+
+
+# -- Options for autosectionlabel ----------------------------------------------
+
+autosectionlabel_prefix_document = True
 
 
 # -- Options for HTML output ---------------------------------------------------
