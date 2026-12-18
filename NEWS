@@ -53,6 +53,8 @@ Core changes
 * Support `python -m` invocations of Sopel command-line interfaces [[#2698][]]
   * Applies to `sopel`, `sopel-config` (as `sopel.config`), and `sopel.plugins`
     (as `sopel.plugins`)
+* Add `core.logging_backup_count` option to control retention of old log files
+  [[#2763][]]
 * Add back `hostmask` block type [[#2687][]]
   * Now `host` blocks operate on the hostname only, and `hostmask` blocks match
     the full hostmask (`nick!user@host.name`), as expected.
@@ -188,6 +190,7 @@ Housekeeping changes
 [#2742]: https://github.com/sopel-irc/sopel/pull/2742
 [#2753]: https://github.com/sopel-irc/sopel/pull/2753
 [#2755]: https://github.com/sopel-irc/sopel/pull/2755
+[#2763]: https://github.com/sopel-irc/sopel/pull/2763
 [#2764]: https://github.com/sopel-irc/sopel/pull/2764
 [#2767]: https://github.com/sopel-irc/sopel/pull/2767
 [#2769]: https://github.com/sopel-irc/sopel/pull/2769
